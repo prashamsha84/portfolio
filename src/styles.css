@@ -1820,3 +1820,15 @@ nav[aria-label='Main'] a.active {
     width: 100%;
   }
 }
+
+/* Contact: social icons */
+#contact nav a.ct-social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+}
