@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 210">
+  <!-- Placeholder artwork. Replace with a photo of one of your sketches. -->
+  <rect width="200" height="210" fill="#ffd6c2"/>
+  <rect x="16" y="14" width="168" height="182" fill="#fdfbf6"/>
+  <g fill="none" stroke="#3a3a3a" stroke-linecap="round" stroke-linejoin="round">
+    <!-- pot -->
+    <path d="M66 132 L76 178 L124 178 L134 132 Z" stroke-width="2"/>
+    <path d="M62 124 L138 124 L138 134 L62 134 Z" stroke-width="2"/>
+    <path d="M70 150 L130 150" stroke-width="1" opacity="0.5"/>
+    <!-- hatching shadow -->
+    <g stroke-width="0.9" opacity="0.55">
+      <path d="M112 138 L104 176"/><path d="M118 138 L110 176"/><path d="M124 138 L116 176"/><path d="M129 140 L122 176"/>
+    </g>
+    <!-- stems & leaves -->
+    <path d="M100 124 C 98 100 90 82 74 66" stroke-width="1.8"/>
+    <path d="M100 124 C 104 98 116 80 136 70" stroke-width="1.8"/>
+    <path d="M100 124 C 100 96 102 70 100 44" stroke-width="1.8"/>
+    <path d="M74 66 C 60 64 52 54 54 44 C 66 44 76 52 74 66 Z" stroke-width="1.6"/>
+    <path d="M136 70 C 150 70 158 60 156 50 C 144 50 134 58 136 70 Z" stroke-width="1.6"/>
+    <path d="M100 44 C 90 36 90 24 98 18 C 108 24 108 36 100 44 Z" stroke-width="1.6"/>
+    <path d="M88 92 C 76 94 68 88 66 80 C 76 76 86 82 88 92 Z" stroke-width="1.4"/>
+    <path d="M112 92 C 124 94 132 86 132 78 C 122 76 112 82 112 92 Z" stroke-width="1.4"/>
+    <!-- table line -->
+    <path d="M30 180 L170 180" stroke-width="1.2" opacity="0.6"/>
+  </g>
+  <text x="150" y="192" font-family="Caveat, cursive" font-size="12" fill="#7a766e">P.R.</text>
+</svg>

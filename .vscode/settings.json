@@ -1,0 +1,11 @@
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.tabSize": 2,
+  "editor.wordWrap": "on",
+  "editor.linkedEditing": true,
+  "files.eol": "\n",
+  "emmet.includeLanguages": { "javascript": "html" },
+  "css.lint.unknownAtRules": "ignore",
+  "files.exclude": { "dist": true }
+}

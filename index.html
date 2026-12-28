@@ -1,316 +1,2354 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prashamsha</title>
-    <!-- css -->
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-</head>
-
-<body>
-    <!-- nav-->
-    <header class="header">
-    <nav class="nav">
-        <div class="logo"><a href="#home" class="nav-logo">Prashamsha Rajghatani</a></div>
-        <input class="menu-btn" type="checkbox" id="menu-btn" />
-        <label class="menu-icon" for="menu-btn"><span class="navicon"></span></label>
-        <ul class="nav-links">
-            <li class="nav-item"><a href="#home" class="nav-link active-link">Home</a></li>
-            <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
-            <li class="nav-item"><a href="#skills" class="nav-link">Skills</a></li>
-            <li class="nav-item"><a href="#project" class="nav-link">Projects</a></li>
-            <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
-        </ul>
-    </nav>
-</header>
-    <!-- header section-->
-    <section class="header-section m-container scroll-bm fade-bm" id="home">
-        <h1 class="info-head">Front-End Developer</h1>
-        <div class="intro">
-            <div class="info">
-                <h3>I build things for web</h3>
-                <p class="info-text">
-                    Enthusiastic beginner in frontend development with a passion for crafting visually appealing and user-friendly interfaces. 
-                    Currently exploring HTML, CSS, and JavaScript to build foundational skills and create engaging web experiences.</p>
-                <div class="button">
-                    <button class="header-btn"><a href="#contact" class="header-btn_text">Let's get in
-                            touch!</a></button>
-                </div>
-            </div>
-            <div class="profile-image">
-                <img class="profile" src="images/profile.jpg" alt="" />
-            </div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prashamsha Rajghatani — Product Designer</title>
+    <meta
+      name="description"
+      content="Prashamsha Rajghatani is a product designer who turns complex problems into intuitive, human-centered digital experiences."
+    />
+    <meta name="theme-color" content="#f7f4ef" />
+    <!-- Apply the saved or system theme before first paint, so there's no flash. -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
+    <!-- Link previews (LinkedIn, Slack, X). Add a 1200×630 image at public/og-image.png
+         and, once the site is live, make og:image an absolute URL. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Prashamsha Rajghatani — Product Designer" />
+    <meta
+      property="og:description"
+      content="Product designer turning complex problems into intuitive, human-centered digital experiences."
+    />
+    <meta property="og:image" content="https://prashamsha84.github.io/portfolio/public/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&amp;family=Caveat:wght@600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <div
+      style="
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        color: #141414;
+        background: #f7f4ef;
+        min-height: 100vh;
+        overflow-x: clip;
+      "
+    >
+      <header
+        style="
+          max-width: 1320px;
+          margin: 0 auto;
+          padding: 24px clamp(20px, 4vw, 56px);
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: space-between;
+          align-items: center;
+          gap: 16px;
+        "
+      >
+        <a
+          href="#top"
+          style="
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 21px;
+            letter-spacing: -0.02em;
+          "
+        >
+          <svg aria-hidden="true" width="40" height="28" viewBox="0 0 40 28">
+            <path
+              d="M4 24 L12 6 Q14 2 16 6 L22 20 Q24 24 26 20 L34 4"
+              fill="none"
+              stroke="#141414"
+              stroke-width="7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+          Prashamsha
+        </a>
+        <nav
+          aria-label="Main"
+          style="display: flex; flex-wrap: wrap; gap: 8px 36px; font-weight: 500; font-size: 15px"
+        >
+          <a href="#work" style="text-decoration: none">Work</a>
+          <a href="#about" style="text-decoration: none">About</a>
+          <a href="#process" style="text-decoration: none">Process</a>
+          <a href="#play" style="text-decoration: none">Playground</a>
+        </nav>
+        <div style="display: flex; align-items: center; gap: 12px">
+          <button type="button" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">
+            <!-- Moon (shown in light mode) -->
+            <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path
+                d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+              ></path>
+            </svg>
+            <!-- Sun (shown in dark mode) -->
+            <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"></circle>
+              <path
+                d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              ></path>
+            </svg>
+          </button>
+          <a
+            href="#contact"
+            style="
+              text-decoration: none;
+              display: inline-flex;
+              align-items: center;
+              gap: 8px;
+              padding: 14px 24px;
+              border-radius: 999px;
+              background: #141414;
+              color: #fff;
+              font-weight: 600;
+              font-size: 15px;
+            "
+          >
+            Let's talk
+            <span aria-hidden="true">→</span>
+          </a>
         </div>
-        <div class="skill-header">
-            <div class="skill-info">
-                <p><span>1</span>YEAR OF<br>EXPERIENCE</p>
-                <p><span>10</span>MINI PROJECT<br>COMPLETED</p>
+      </header>
+
+      <section
+        id="top"
+        style="
+          position: relative;
+          max-width: 1320px;
+          margin: 0 auto;
+          padding: 0 clamp(20px, 4vw, 56px);
+          box-sizing: border-box;
+        "
+      >
+        <div
+          class="stage"
+          style="
+            position: relative;
+            height: 800px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          "
+        >
+          <div
+            class="oc f1"
+            aria-hidden="true"
+            style="
+              position: absolute;
+              left: 21%;
+              top: 10px;
+              width: 180px;
+              height: 220px;
+              transform: rotate(-14deg);
+              border-radius: 6px;
+              background: #ffe98a;
+              box-shadow: 0 24px 48px rgba(40, 30, 90, 0.16);
+              padding: 18px;
+              box-sizing: border-box;
+              display: flex;
+              flex-direction: column;
+              gap: 8px;
+            "
+          >
+            <span style="font-size: 10px; font-weight: 800; letter-spacing: 0.08em; color: #6b5a00">
+              RESEARCH NOTES
+            </span>
+            <span
+              style="
+                font-family: Caveat, cursive;
+                font-size: 22px;
+                line-height: 1.05;
+                color: #3b3300;
+              "
+            >
+              What do users really need?
+            </span>
+            <span
+              style="
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+                margin-top: 4px;
+                font-family: Caveat, cursive;
+                font-size: 17px;
+                color: #3b3300;
+              "
+            >
+              <span>✓ Interviews</span>
+              <span>✓ Pain points</span>
+              <span>→ Insights</span>
+            </span>
+            <span
+              style="
+                position: absolute;
+                top: -10px;
+                left: 50%;
+                width: 60px;
+                height: 20px;
+                margin-left: -30px;
+                background: rgba(255, 255, 255, 0.6);
+                transform: rotate(4deg);
+              "
+            ></span>
+          </div>
+
+          <div
+            class="oc f2"
+            aria-hidden="true"
+            style="
+              position: absolute;
+              right: 21%;
+              top: 20px;
+              width: 190px;
+              height: 240px;
+              transform: rotate(14deg);
+              border-radius: 20px;
+              background: #fff;
+              box-shadow: 0 24px 48px rgba(40, 30, 90, 0.16);
+              padding: 18px;
+              box-sizing: border-box;
+              display: flex;
+              flex-direction: column;
+              gap: 10px;
+            "
+          >
+            <span style="font-size: 10px; font-weight: 800; letter-spacing: 0.08em; color: #8a86a0">
+              WIREFRAME
+            </span>
+            <span style="height: 14px; border: 2px solid #141414; border-radius: 4px"></span>
+            <span
+              style="
+                height: 60px;
+                border: 2px dashed #141414;
+                border-radius: 6px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <svg viewBox="0 0 40 30" width="34" height="26">
+                <path
+                  d="M2 28 L14 12 L22 20 L28 14 L38 28 Z M28 6 a3 3 0 1 0 0.1 0"
+                  fill="none"
+                  stroke="#141414"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                ></path>
+              </svg>
+            </span>
+            <span style="display: flex; gap: 6px">
+              <span
+                style="flex: 1; height: 34px; border: 2px solid #141414; border-radius: 5px"
+              ></span>
+              <span
+                style="flex: 1; height: 34px; border: 2px solid #141414; border-radius: 5px"
+              ></span>
+            </span>
+            <span style="width: 70%; height: 6px; border-radius: 3px; background: #141414"></span>
+            <span style="width: 50%; height: 6px; border-radius: 3px; background: #cfcbdd"></span>
+            <span
+              style="
+                align-self: flex-end;
+                margin-top: auto;
+                padding: 6px 14px;
+                border: 2px solid #141414;
+                border-radius: 999px;
+                font-size: 10px;
+                font-weight: 800;
+              "
+            >
+              Button
+            </span>
+          </div>
+
+          <div
+            class="oc f2"
+            aria-hidden="true"
+            style="
+              position: absolute;
+              left: -1%;
+              top: 200px;
+              width: 240px;
+              height: 180px;
+              transform: rotate(-22deg);
+              border-radius: 22px;
+              background: #fff;
+              box-shadow: 0 24px 48px rgba(40, 30, 90, 0.14);
+              padding: 18px;
+              box-sizing: border-box;
+              display: flex;
+              flex-direction: column;
+              gap: 10px;
+            "
+          >
+            <span style="font-size: 10px; font-weight: 800; letter-spacing: 0.08em; color: #8a86a0">
+              COLOR PALETTE
+            </span>
+            <span style="display: flex; gap: 8px; flex: 1">
+              <span
+                style="
+                  flex: 1;
+                  border-radius: 12px;
+                  background: #5b3df5;
+                  display: flex;
+                  align-items: flex-end;
+                  padding: 6px;
+                  font-size: 8px;
+                  font-weight: 700;
+                  color: #fff;
+                "
+              >
+                #5B3DF5
+              </span>
+              <span
+                style="
+                  flex: 1;
+                  border-radius: 12px;
+                  background: #ff9a3c;
+                  display: flex;
+                  align-items: flex-end;
+                  padding: 6px;
+                  font-size: 8px;
+                  font-weight: 700;
+                  color: #141414;
+                "
+              >
+                #FF9A3C
+              </span>
+              <span
+                style="
+                  flex: 1;
+                  border-radius: 12px;
+                  background: #2dbe7a;
+                  display: flex;
+                  align-items: flex-end;
+                  padding: 6px;
+                  font-size: 8px;
+                  font-weight: 700;
+                  color: #141414;
+                "
+              >
+                #2DBE7A
+              </span>
+              <span
+                style="
+                  flex: 1;
+                  border-radius: 12px;
+                  background: #141414;
+                  display: flex;
+                  align-items: flex-end;
+                  padding: 6px;
+                  font-size: 8px;
+                  font-weight: 700;
+                  color: #fff;
+                "
+              >
+                #141414
+              </span>
+            </span>
+          </div>
+
+          <div
+            class="oc f1"
+            aria-hidden="true"
+            style="
+              position: absolute;
+              right: -1%;
+              top: 230px;
+              width: 250px;
+              height: 180px;
+              transform: rotate(-14deg);
+              border-radius: 22px;
+              background: #1e1b2e;
+              box-shadow: 0 24px 48px rgba(40, 30, 90, 0.2);
+              padding: 18px 20px;
+              box-sizing: border-box;
+              display: flex;
+              flex-direction: column;
+              color: #fff;
+            "
+          >
+            <span style="font-size: 10px; font-weight: 800; letter-spacing: 0.08em; color: #a99dfb">
+              TYPOGRAPHY
+            </span>
+            <span style="display: flex; align-items: flex-end; gap: 14px; margin-top: auto">
+              <span
+                style="font-weight: 800; font-size: 72px; line-height: 0.8; letter-spacing: -0.04em"
+              >
+                Aa
+              </span>
+              <span style="display: flex; flex-direction: column; gap: 4px; padding-bottom: 4px">
+                <span style="font-weight: 800; font-size: 16px">Heading</span>
+                <span style="font-weight: 500; font-size: 12px; color: #c9c5d9">
+                  Body text 16/24
+                </span>
+                <span style="font-size: 10px; color: #8a86a0">Caption 12</span>
+              </span>
+            </span>
+          </div>
+
+          <div
+            class="oc f1"
+            aria-hidden="true"
+            style="
+              position: absolute;
+              left: 0;
+              top: 560px;
+              width: 240px;
+              height: 180px;
+              transform: rotate(-10deg);
+              border-radius: 22px;
+              background: #ece8ff;
+              box-shadow: 0 24px 48px rgba(40, 30, 90, 0.16);
+              padding: 18px;
+              box-sizing: border-box;
+              display: flex;
+              flex-direction: column;
+              gap: 12px;
+            "
+          >
+            <span style="font-size: 10px; font-weight: 800; letter-spacing: 0.08em; color: #5b4fa0">
+              COMPONENTS
+            </span>
+            <span style="display: flex; gap: 8px; align-items: center">
+              <span
+                style="
+                  padding: 8px 14px;
+                  border-radius: 999px;
+                  background: #5b3df5;
+                  color: #fff;
+                  font-size: 11px;
+                  font-weight: 700;
+                "
+              >
+                Primary
+              </span>
+              <span
+                style="
+                  padding: 7px 13px;
+                  border-radius: 999px;
+                  border: 1.5px solid #5b3df5;
+                  color: #5b3df5;
+                  font-size: 11px;
+                  font-weight: 700;
+                "
+              >
+                Secondary
+              </span>
+            </span>
+            <span style="display: flex; gap: 12px; align-items: center">
+              <span
+                style="
+                  width: 40px;
+                  height: 22px;
+                  border-radius: 999px;
+                  background: #2dbe7a;
+                  position: relative;
+                "
+              >
+                <span
+                  style="
+                    position: absolute;
+                    right: 3px;
+                    top: 3px;
+                    width: 16px;
+                    height: 16px;
+                    border-radius: 50%;
+                    background: #fff;
+                  "
+                ></span>
+              </span>
+              <span
+                style="
+                  width: 18px;
+                  height: 18px;
+                  border-radius: 5px;
+                  background: #5b3df5;
+                  color: #fff;
+                  font-size: 12px;
+                  font-weight: 800;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                "
+              >
+                ✓
+              </span>
+              <span
+                style="
+                  width: 18px;
+                  height: 18px;
+                  border-radius: 50%;
+                  border: 5px solid #5b3df5;
+                  box-sizing: border-box;
+                "
+              ></span>
+            </span>
+            <span
+              style="
+                height: 26px;
+                border-radius: 8px;
+                background: #fff;
+                border: 1.5px solid #c9c0ff;
+                display: flex;
+                align-items: center;
+                padding: 0 10px;
+                font-size: 10px;
+                color: #8a86a0;
+              "
+            >
+              Input field
+            </span>
+          </div>
+
+          <div
+            class="oc f2"
+            aria-hidden="true"
+            style="
+              position: absolute;
+              right: 0;
+              top: 590px;
+              width: 250px;
+              height: 180px;
+              transform: rotate(14deg);
+              border-radius: 22px;
+              background: #fff;
+              box-shadow: 0 24px 48px rgba(40, 30, 90, 0.16);
+              padding: 18px;
+              box-sizing: border-box;
+              display: flex;
+              flex-direction: column;
+              gap: 12px;
+            "
+          >
+            <span style="font-size: 10px; font-weight: 800; letter-spacing: 0.08em; color: #8a86a0">
+              USER FLOW
+            </span>
+            <span
+              style="
+                display: flex;
+                align-items: center;
+                gap: 4px;
+                font-size: 10px;
+                font-weight: 700;
+              "
+            >
+              <span
+                style="padding: 6px 9px; border-radius: 999px; background: #e3f7ec; color: #1a6b44"
+              >
+                Start
+              </span>
+              →
+              <span style="padding: 6px 9px; border-radius: 6px; background: #f1eff7">Explore</span>
+              →
+              <span
+                style="
+                  width: 22px;
+                  height: 22px;
+                  background: #ffe8d6;
+                  transform: rotate(45deg);
+                  flex: 0 0 22px;
+                "
+              ></span>
+            </span>
+            <span
+              style="
+                display: flex;
+                align-items: center;
+                gap: 4px;
+                font-size: 10px;
+                font-weight: 700;
+                padding-left: 60px;
+              "
+            >
+              ↳
+              <span style="padding: 6px 9px; border-radius: 6px; background: #f1eff7">Decide</span>
+              →
+              <span
+                style="padding: 6px 9px; border-radius: 999px; background: #ece8ff; color: #4a2fd6"
+              >
+                Done
+              </span>
+            </span>
+          </div>
+
+          <!-- Multiplayer-style cursors drifting over the canvas (decorative) -->
+          <span class="mp-cursor c1" aria-hidden="true">
+            <svg viewBox="0 0 16 20" width="18" height="22">
+              <path d="M1 1 L1 16 L5 12 L8 19 L11 17.6 L8 11 L14 11 Z" fill="#5b3df5" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"></path>
+            </svg>
+            <b style="background: #5b3df5">Prashamsha</b>
+          </span>
+          <span class="mp-cursor c2" aria-hidden="true">
+            <svg viewBox="0 0 16 20" width="18" height="22">
+              <path d="M1 1 L1 16 L5 12 L8 19 L11 17.6 L8 11 L14 11 Z" fill="#2dbe7a" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"></path>
+            </svg>
+            <b style="background: #2dbe7a">Dev team</b>
+          </span>
+          <span class="mp-cursor c3" aria-hidden="true">
+            <svg viewBox="0 0 16 20" width="18" height="22">
+              <path d="M1 1 L1 16 L5 12 L8 19 L11 17.6 L8 11 L14 11 Z" fill="#ff6a1f" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"></path>
+            </svg>
+            <b style="background: #ff6a1f">Product manager</b>
+          </span>
+
+          <div
+            style="
+              position: relative;
+              z-index: 2;
+              max-width: 720px;
+              text-align: center;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+            "
+          >
+            <p
+              style="
+                margin: 0 0 18px;
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                padding: 9px 16px;
+                border-radius: 999px;
+                background: rgba(234, 230, 223, 0.9);
+                font-weight: 600;
+                font-size: 15px;
+              "
+            >
+              <span
+                aria-hidden="true"
+                style="width: 12px; height: 12px; border-radius: 50%; background: #2dbe7a"
+              ></span>
+              Product Designer
+            </p>
+            <h1
+              style="
+                margin: 0;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                line-height: 0.9;
+              "
+            >
+              <span
+                style="
+                  font-weight: 400;
+                  font-size: clamp(40px, 5vw, 72px);
+                  letter-spacing: -0.03em;
+                  line-height: 1.1;
+                  background: linear-gradient(180deg, #141414 35%, #b9b2a6 100%);
+                  -webkit-background-clip: text;
+                  background-clip: text;
+                  color: transparent;
+                "
+              >
+                Hello, I'm
+              </span>
+              <span class="name-frame">
+                <span
+                  class="name"
+                  style="
+                    font-family: Anton, Impact, 'Arial Narrow', sans-serif;
+                    font-weight: 400;
+                    font-size: clamp(72px, 10vw, 148px);
+                    letter-spacing: -0.01em;
+                    color: #141414;
+                    text-shadow: 0 0 40px rgba(247, 244, 239, 0.9);
+                  "
+                >
+                  Prashamsha
+                </span>
+                <!-- Figma-style selection frame around the name -->
+                <span class="sel" aria-hidden="true">
+                  <span class="sel-tag">Frame · Prashamsha</span>
+                  <i class="h tl"></i><i class="h tr"></i><i class="h bl"></i><i class="h br"></i>
+                </span>
+              </span>
+            </h1>
+            <p
+              style="
+                margin: 28px 0 0;
+                max-width: 520px;
+                font-size: 19px;
+                line-height: 1.55;
+                color: #2a2a2a;
+              "
+            >
+              Product Designer turning complex problems into
+              <span class="sr-only">intuitive, meaningful</span>
+              <span class="rotator" aria-hidden="true">
+                <span class="is-active">intuitive</span>
+                <span>meaningful</span>
+                <span>delightful</span>
+                <span>accessible</span>
+              </span>
+              digital experiences.
+            </p>
+            <p style="margin: 12px 0 0; font-size: 15px; font-weight: 600; color: #5a5a5a">
+              Currently designing HR &amp; payroll products at
+              <span style="color: #5b3df5">Asterdio</span>
+            </p>
+            <div
+              style="
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: center;
+                gap: 22px;
+                margin-top: 32px;
+              "
+            >
+              <a
+                href="#contact"
+                style="
+                  text-decoration: none;
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 12px;
+                  padding: 20px 40px;
+                  border-radius: 999px;
+                  background: #141414;
+                  color: #fff;
+                  font-weight: 600;
+                  font-size: 17px;
+                  box-shadow: 0 16px 32px rgba(20, 20, 20, 0.2);
+                "
+              >
+                Let's connect
+                <span aria-hidden="true">→</span>
+              </a>
+              <a
+                href="public/resume.pdf"
+                download
+                class="btn-outline"
+                style="
+                  text-decoration: none;
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 10px;
+                  padding: 18px 30px;
+                  border-radius: 999px;
+                  border: 2px solid #141414;
+                  background: rgba(247, 244, 239, 0.9);
+                  font-weight: 600;
+                  font-size: 16px;
+                "
+              >
+                Download résumé
+                <span aria-hidden="true">↓</span>
+              </a>
+              <span
+                style="
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 10px;
+                  padding: 10px 16px;
+                  border-radius: 999px;
+                  background: rgba(247, 244, 239, 0.9);
+                  font-weight: 600;
+                  font-size: 15px;
+                "
+              >
+                <span
+                  aria-hidden="true"
+                  style="
+                    width: 14px;
+                    height: 14px;
+                    border-radius: 50%;
+                    background: #2dbe7a;
+                    box-shadow: 0 0 0 5px rgba(45, 190, 122, 0.2);
+                  "
+                ></span>
+                Available for work
+              </span>
             </div>
-            <div class="s-skills">
-                <ul class="s-skills_link">
-                    <li class="s-skill_item">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" />
-                    </li>
-                    <li class="s-skill_item"> 
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" />
-                    </li>
-                    <li class="s-skill_item"> 
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" />
-                    </li>
-                    <li class="s-skill_item"> 
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" />
-                    </li>
-                    <li class="s-skill_item"> 
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" />
-                    </li>
-                    <li class="s-skill_item">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" />
-                    </li>
-                    <li class="s-skill_item"> 
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg" />
-                    </li>
-                    <li class="s-skill_item"> 
-                       <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" style="color: beige;"/>
-                      </li>
-                </ul>
-            </div>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <!-- about section -->
-    <section class="about-section m-container scroll-bm fade-bm" id="about">
-        <div class="about-me">
-            <div class="about-info">
-                <h1>About Me</h1>
-                <p class="about-text">A passionate and innovative young Bcs.IT graduate with exemplary academic
-                    record and willing to progress within IT field. I have strong technical skills as well as excellent
-                    interpersonal skills, enabling me to interact with a wide range of clients. I am a keen learner to grow and
-                    further improve my IT skills.
-                </p>
-                <p class="about-text">Dedicated to crafting responsive and interactive web experiences, I bring a strong 
-                    attention to detail and a creative mindset to every project. Eager tWith a keen eye for design and a commitment to staying abreast of 
-                    industry trends, I am excited to contribute my creativity and technical skills to innovative projects.
-                </p>
-            </div>
-            <div class="abt-img">
-                <img src="images/about-img.jpg" alt="" class="about-img" />
-            </div>
+      <section
+        aria-label="Domains"
+        style="
+          max-width: 1320px;
+          margin: 0 auto;
+          padding: 0 clamp(20px, 4vw, 56px);
+          box-sizing: border-box;
+        "
+      >
+        <div
+          style="
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px 40px;
+            padding: 22px 0;
+            border-top: 1px solid #e4ded3;
+            border-bottom: 1px solid #e4ded3;
+          "
+        >
+          <span style="font-weight: 700; font-size: 15px">Domains I've designed for</span>
+          <span
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              gap: 12px 40px;
+              font-weight: 700;
+              font-size: 18px;
+              color: #7a766e;
+            "
+          >
+            <span style="display: inline-flex; align-items: center; gap: 8px">
+              <span
+                aria-hidden="true"
+                style="width: 22px; height: 22px; border-radius: 7px; background: #dcd6ff"
+              ></span>
+              HRMS
+            </span>
+            <span style="display: inline-flex; align-items: center; gap: 8px">
+              <span
+                aria-hidden="true"
+                style="width: 22px; height: 22px; border-radius: 50%; background: #ffd9c7"
+              ></span>
+              Payroll
+            </span>
+            <span style="display: inline-flex; align-items: center; gap: 8px">
+              <span
+                aria-hidden="true"
+                style="
+                  width: 22px;
+                  height: 22px;
+                  border-radius: 7px;
+                  background: #e6f3a6;
+                  transform: rotate(45deg) scale(0.8);
+                "
+              ></span>
+              Real estate
+            </span>
+            <span style="display: inline-flex; align-items: center; gap: 8px">
+              <span
+                aria-hidden="true"
+                style="
+                  width: 22px;
+                  height: 22px;
+                  border-radius: 50%;
+                  border: 5px solid #c9c0ff;
+                  box-sizing: border-box;
+                "
+              ></span>
+              SaaS
+            </span>
+            <span style="font-size: 15px; font-weight: 500">and more…</span>
+          </span>
         </div>
-        
-    </section>
-    
-    <!-- tech skils section -->
-    <section class="tech-skill_section m-container scroll-bm fade-bm" id="skills">
-        <div class="tech-skill_container">
-            <div class="tech-skills">
-                <h1 class="tech-title">Techinical Skills</h1>
-                <ul class="tech-skills_links">
-                    <div class="tech-skill_link">
-                        <div><img
-                                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
-                                class="tech-skill_img" /></div>
-                        <p class="tech-text">JavaScript</p>
-                    </div>
-                    <div class="tech-skill_link">
-                        <div class="tech-skill_img"> <img
-                                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" />
-                        </div>
-                        <p class="tech-text">React</p>
-                    </div>
-                    <div class="tech-skill_link">
-                        <div class="tech-skill_img"><img
-                                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" />
-                        </div>
-                        <p class="tech-text">BootStrap</p>
-                    </div>
-                    <div class="tech-skill_link">
-                        <div class="tech-skill_img"><img
-                                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" />
-                        </div>
-                        <p class="tech-text">C#</p>
-                    </div>
+      </section>
 
-                    <div class="tech-skill_link">
-                        <div class="tech-skill_img"><img
-                                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" /></div>
-                        <p class="tech-text">Java</p>
-                    </div>
-                    <div class="tech-skill_link">
-                        <div class="tech-skill_img"><img
-                                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" />
-                        </div>
-                        <p class="tech-text">Python</p>
-                    </div>
-                    <div class="tech-skill_link">
-                        <div class="tech-skill_img"><img
-                                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg" />
-                        </div>
-                        <p class="tech-text">MsSql</p>
-                    </div>
-                    <div class="tech-skill_link">
-                        <div class="tech-skill_img"><img
-                                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" />
-                        </div>
-                        <p class="tech-text">Figma</p>
-                    </div>
-
-                    <div class="tech-skill_link">
-                        <div class="tech-skill_img"><img
-                                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/photoshop/photoshop-line.svg" />
-                        </div>
-                        <p class="tech-text">PhotoShop</p>
-                    </div>
-
-                    <div class="tech-skill_link">
-                        <div class="tech-skill_img"><img
-                                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" /></div>
-                        <p class="tech-text">CSS</p>
-                    </div>
-
-                    <div class="tech-skill_link">
-                        <div class="tech-skill_img"><img
-                                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/r/r-original.svg" /></div>
-                        <p class="tech-text">Rprogramming</p>
-                    </div>
-
-                    <div class="tech-skill_link">
-                        <div class="tech-skill_img"><img src="images/ex.png" /></div>
-                        <p class="tech-text">Excel</p>
-                    </div>
-                </ul>
-            </div>
-            <div class="tech-skill_intro">
-                <span class="content"></span>
-            </div>
-            
-        </div>  
-    </section>
-
-    <!-- soft-skill-section -->
-    <section class="soft-skill_section m-container scroll-bm fade-bm">
-        <h1 class="soft-skill_title">Soft Skills</h1>
-        <div class="soft-skills-container">
-            <div class="soft-skill_images">
-                <div class="soft-skill_img">
-                    <div class="cover"><img src="images/conversation.png" /></div>
-                    <p class="soft-skill_subtitle">Interpersonal</p>
-                </div>
-                <div class="soft-skill_img">
-                    <div class="cover"><img src="images/time.png" /></div>
-                    <p class="soft-skill_subtitle">Time Management</p>
-                </div>
-                <div class="soft-skill_img">
-                    <div class="cover"><img src="images/team.png" /></div>
-                    <p class="soft-skill_subtitle">Team Work</p>
-                </div>
-
-                <div class="soft-skill_img">
-                    <div class="cover"><img src="images/leadership.png" /></div>
-                    <p class="soft-skill_subtitle">Leadership</p>
-                </div>
-            </div>
+      <section
+        id="work"
+        class="sw"
+        style="
+          max-width: 1320px;
+          margin: 0 auto;
+          padding: clamp(64px, 7vw, 96px) clamp(20px, 4vw, 56px) 0;
+          box-sizing: border-box;
+          display: flex;
+          gap: 40px;
+        "
+      >
+        <div
+          style="
+            flex: 0 0 260px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+          "
+        >
+          <p class="eyebrow">01 — Selected work</p>
+          <h2
+            style="
+              margin: 0;
+              font-weight: 800;
+              font-size: clamp(40px, 3.6vw, 52px);
+              line-height: 1;
+              letter-spacing: -0.035em;
+            "
+          >
+            Selected
+            <br />
+            Work
+          </h2>
+          <p style="margin: 18px 0 0; font-size: 18px; line-height: 1.5; color: #3b3b3b">
+            Thoughtful design for real-world problems.
+          </p>
+          <p style="margin: 22px 0 0; font-size: 15px; line-height: 1.65; color: #5a5a5a">
+            Each project starts with a real problem — messy workflows, confusing rules, busy people
+            — and ends with something simple to use.
+          </p>
+          <a
+            href="#contact"
+            style="
+              margin-top: 28px;
+              text-decoration: none;
+              display: inline-flex;
+              align-items: center;
+              gap: 10px;
+              padding: 14px 22px;
+              border-radius: 999px;
+              background: #141414;
+              color: #fff;
+              font-weight: 600;
+              font-size: 15px;
+            "
+          >
+            Request full portfolio
+            <span aria-hidden="true">→</span>
+          </a>
+          <div
+            aria-hidden="true"
+            style="margin-top: 36px; display: flex; align-items: flex-end; gap: 6px"
+          >
+            <span
+              style="
+                font-family: Caveat, cursive;
+                font-size: 26px;
+                line-height: 1;
+                color: #5b3df5;
+                transform: rotate(-6deg);
+              "
+            >
+              start here!
+            </span>
+            <svg viewBox="0 0 120 70" width="110" height="64">
+              <path
+                d="M6 52 C 30 70, 50 40, 40 26 C 30 12, 62 6, 74 28 C 84 46, 98 50, 112 40"
+                fill="none"
+                stroke="#141414"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              ></path>
+              <path
+                d="M100 36 L112 40 L104 50"
+                fill="none"
+                stroke="#141414"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </svg>
+          </div>
         </div>
-    </section>
 
-    <!-- Project Section -->
-    <section class="project-section m-container scroll-bm fade-bm" id="project">
-        <h1 class="project-title">Projects</h1>
-        <div class="cards">
-            <div class="card">
-                <img src="images/portfolio-ss.png" />
-                <div class="card-text">
-                    <h4>Portfolio Website </h4>
-                    <p>HTML/CSS/JS/Responsive</p>
-                </div>
-                <button><a href="https://prashamsha84.github.io/portfolio/" target="_blank"><i class="fa fa-eye fa-xl"></i></a></button>
-                <button class="margin-button"><a href="https://github.com/prashamsha84/portfolio" target="_blank"><i class="fa-brands fa-github fa-xl"></i></a></button>
+        <div
+          class="g2"
+          style="
+            flex: 1 1 600px;
+            min-width: 0;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+          "
+        >
+          <a
+            href="#"
+            class="card"
+            style="
+              text-decoration: none;
+              position: relative;
+              overflow: hidden;
+              height: 290px;
+              border-radius: 26px;
+              background: #dad4ff;
+              padding: 26px;
+              box-sizing: border-box;
+            "
+          >
+            <span
+              aria-hidden="true"
+              style="
+                display: inline-block;
+                width: 16px;
+                height: 16px;
+                border-radius: 50%;
+                background: #5b3df5;
+                margin: 7px 0;
+              "
+            ></span>
+            <span class="card-meta">Lead designer · 2024–25</span>
+            <h3
+              style="margin: 14px 0 6px; font-weight: 800; font-size: 21px; letter-spacing: -0.02em"
+            >
+              HRMS Platform
+            </h3>
+            <p
+              style="
+                margin: 0;
+                max-width: 170px;
+                font-size: 15px;
+                line-height: 1.45;
+                color: #3b3560;
+              "
+            >
+              Redefining the employee experience at Asterdio
+            </p>
+            <div
+              style="
+                position: relative;
+                z-index: 1;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+                margin-top: 14px;
+                max-width: 220px;
+              "
+            >
+              <span
+                style="
+                  display: inline-block;
+                  padding: 5px 10px;
+                  border-radius: 999px;
+                  background: rgba(255, 255, 255, 0.7);
+                  font-size: 12px;
+                  font-weight: 700;
+                  color: #141414;
+                "
+              >
+                Web app
+              </span>
+              <span
+                style="
+                  display: inline-block;
+                  padding: 5px 10px;
+                  border-radius: 999px;
+                  background: rgba(255, 255, 255, 0.7);
+                  font-size: 12px;
+                  font-weight: 700;
+                  color: #141414;
+                "
+              >
+                B2B
+              </span>
             </div>
-            <div class="card">
-                <img src="images/react-logo.png" />
-                <div class="card-text">
-                    <h4>React-Js Challanges</h4>
-                    <p>Mini-challange, React</p>
-                </div>
-                <button><a href="https://github.com/prashamsha84/React-Challenges" target="_blank"><i class="fa fa-eye fa-xl"></i></a></button>
-                <button class="margin-button"><a href="https://github.com/prashamsha84/React-Challenges" target="_blank"><i class="fa-brands fa-github fa-xl"></i></a></button>
+            <span
+              style="
+                position: absolute;
+                left: 26px;
+                bottom: 24px;
+                font-weight: 700;
+                font-size: 14px;
+              "
+            >
+              View case study →
+            </span>
+            <div
+              aria-hidden="true"
+              style="
+                position: absolute;
+                right: -40px;
+                top: 96px;
+                width: 250px;
+                height: 210px;
+                background: #fff;
+                border-radius: 16px;
+                transform: rotate(-10deg);
+                box-shadow: 0 20px 40px rgba(60, 40, 160, 0.2);
+                padding: 16px;
+                box-sizing: border-box;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+              "
+            >
+              <span style="display: flex; justify-content: space-between">
+                <span
+                  style="width: 70px; height: 8px; border-radius: 4px; background: #141414"
+                ></span>
+                <span
+                  style="width: 40px; height: 8px; border-radius: 4px; background: #ece8ff"
+                ></span>
+              </span>
+              <span style="display: flex; gap: 8px; align-items: center">
+                <span
+                  style="width: 20px; height: 20px; border-radius: 50%; background: #c9c0ff"
+                ></span>
+                <span style="flex: 1; height: 6px; border-radius: 3px; background: #e5e2f2"></span>
+                <span
+                  style="width: 34px; height: 12px; border-radius: 6px; background: #e3f7ec"
+                ></span>
+              </span>
+              <span style="display: flex; gap: 8px; align-items: center">
+                <span
+                  style="width: 20px; height: 20px; border-radius: 50%; background: #ffd08a"
+                ></span>
+                <span style="flex: 1; height: 6px; border-radius: 3px; background: #e5e2f2"></span>
+                <span
+                  style="width: 34px; height: 12px; border-radius: 6px; background: #ece8ff"
+                ></span>
+              </span>
+              <span style="display: flex; gap: 8px; align-items: center">
+                <span
+                  style="width: 20px; height: 20px; border-radius: 50%; background: #a6e9c8"
+                ></span>
+                <span style="flex: 1; height: 6px; border-radius: 3px; background: #e5e2f2"></span>
+                <span
+                  style="width: 34px; height: 12px; border-radius: 6px; background: #e3f7ec"
+                ></span>
+              </span>
+              <span style="display: flex; gap: 8px; align-items: center">
+                <span
+                  style="width: 20px; height: 20px; border-radius: 50%; background: #c9c0ff"
+                ></span>
+                <span style="flex: 1; height: 6px; border-radius: 3px; background: #e5e2f2"></span>
+                <span
+                  style="width: 34px; height: 12px; border-radius: 6px; background: #ffe8d6"
+                ></span>
+              </span>
             </div>
-
-            <div class="card">
-                <img src="images/photo-gallery.png" />
-                <div class="card-text">
-                    <h4>Photo Gallery</h4>
-                    <p>JS, APIs</p>
-                </div>
-                <button><a href="https://prashamsha84.github.io/Photo-Gallery-API/" target="_blank"><i class="fa fa-eye fa-xl"></i></a></button>
-                <button class="margin-button"><a href="https://github.com/prashamsha84/Photo-Gallery-API" target="_blank"><i class="fa-brands fa-github fa-xl"></i></a></button>
+          </a>
+          <a
+            href="#"
+            class="card"
+            style="
+              text-decoration: none;
+              position: relative;
+              overflow: hidden;
+              height: 290px;
+              border-radius: 26px;
+              background: #ffd6c2;
+              padding: 26px;
+              box-sizing: border-box;
+            "
+          >
+            <span
+              aria-hidden="true"
+              style="
+                display: inline-block;
+                width: 16px;
+                height: 16px;
+                border-radius: 50%;
+                background: #ff6a1f;
+                margin: 7px 0;
+              "
+            ></span>
+            <span class="card-meta">Product designer · 2024</span>
+            <h3
+              style="margin: 14px 0 6px; font-weight: 800; font-size: 21px; letter-spacing: -0.02em"
+            >
+              Payroll &amp; Tax
+            </h3>
+            <p
+              style="
+                margin: 0;
+                max-width: 170px;
+                font-size: 15px;
+                line-height: 1.45;
+                color: #6a3a24;
+              "
+            >
+              Simplifying complex payroll flows
+            </p>
+            <div
+              style="
+                position: relative;
+                z-index: 1;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+                margin-top: 14px;
+                max-width: 220px;
+              "
+            >
+              <span
+                style="
+                  display: inline-block;
+                  padding: 5px 10px;
+                  border-radius: 999px;
+                  background: rgba(255, 255, 255, 0.7);
+                  font-size: 12px;
+                  font-weight: 700;
+                  color: #141414;
+                "
+              >
+                Web &amp; mobile
+              </span>
+              <span
+                style="
+                  display: inline-block;
+                  padding: 5px 10px;
+                  border-radius: 999px;
+                  background: rgba(255, 255, 255, 0.7);
+                  font-size: 12px;
+                  font-weight: 700;
+                  color: #141414;
+                "
+              >
+                UX flows
+              </span>
             </div>
-
-            <div class="card">
-                <img src="images/git-logo.png" />
-                <div class="card-text">
-                    <h4>Basic JS</h4>
-                    <p>ES6+, APIs</p>
-                </div>
-                <button><a href="https://github.com/prashamsha84" target="_blank"><i class="fa fa-eye fa-xl"></i></a></button>
-                <button class="margin-button"><a href="https://github.com/prashamsha84" target="_blank"><i class="fa-brands fa-github fa-xl"></i></a></button>
-
+            <span
+              style="
+                position: absolute;
+                left: 26px;
+                bottom: 24px;
+                font-weight: 700;
+                font-size: 14px;
+              "
+            >
+              View case study →
+            </span>
+            <div
+              aria-hidden="true"
+              style="
+                position: absolute;
+                right: 40px;
+                top: 30px;
+                width: 140px;
+                height: 270px;
+                background: #fff;
+                border-radius: 26px;
+                transform: rotate(12deg);
+                box-shadow: 0 20px 40px rgba(200, 90, 40, 0.25);
+                padding: 22px 14px;
+                box-sizing: border-box;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+              "
+            >
+              <span style="font-size: 10px; color: #8a7e78">Net pay</span>
+              <span style="font-weight: 800; font-size: 24px">$4,850</span>
+              <span style="display: flex; gap: 5px">
+                <span style="flex: 1; height: 16px; border-radius: 8px; background: #ffe8d6"></span>
+                <span style="flex: 1; height: 16px; border-radius: 8px; background: #f1efea"></span>
+              </span>
+              <svg viewBox="0 0 100 40" width="110" height="44">
+                <path
+                  d="M0 34 C 20 30, 30 14, 50 20 S 80 6, 100 10"
+                  fill="none"
+                  stroke="#5B3DF5"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                ></path>
+              </svg>
             </div>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 40 40"
+              width="40"
+              height="40"
+              style="position: absolute; right: 18px; top: 12px"
+            >
+              <path
+                d="M6 20 L14 6 L20 18 L30 4 L34 22"
+                fill="none"
+                stroke="#FF6A1F"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </svg>
+          </a>
+          <a
+            href="#"
+            class="card"
+            style="
+              text-decoration: none;
+              position: relative;
+              overflow: hidden;
+              height: 290px;
+              border-radius: 26px;
+              background: #dce6ff;
+              padding: 26px;
+              box-sizing: border-box;
+            "
+          >
+            <span
+              aria-hidden="true"
+              style="
+                display: inline-block;
+                width: 16px;
+                height: 16px;
+                border-radius: 50%;
+                background: #3f6cf0;
+                margin: 7px 0;
+              "
+            ></span>
+            <span class="card-meta">UX designer · 2023</span>
+            <h3
+              style="margin: 14px 0 6px; font-weight: 800; font-size: 21px; letter-spacing: -0.02em"
+            >
+              Bproperty App
+            </h3>
+            <p
+              style="
+                margin: 0;
+                max-width: 190px;
+                font-size: 15px;
+                line-height: 1.45;
+                color: #2a3a66;
+              "
+            >
+              Smarter property search. Smoother shortlisting.
+            </p>
+            <div
+              style="
+                position: relative;
+                z-index: 1;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+                margin-top: 14px;
+                max-width: 220px;
+              "
+            >
+              <span
+                style="
+                  display: inline-block;
+                  padding: 5px 10px;
+                  border-radius: 999px;
+                  background: rgba(255, 255, 255, 0.7);
+                  font-size: 12px;
+                  font-weight: 700;
+                  color: #141414;
+                "
+              >
+                Mobile
+              </span>
+              <span
+                style="
+                  display: inline-block;
+                  padding: 5px 10px;
+                  border-radius: 999px;
+                  background: rgba(255, 255, 255, 0.7);
+                  font-size: 12px;
+                  font-weight: 700;
+                  color: #141414;
+                "
+              >
+                B2C
+              </span>
+            </div>
+            <span
+              style="
+                position: absolute;
+                left: 26px;
+                bottom: 24px;
+                font-weight: 700;
+                font-size: 14px;
+              "
+            >
+              View case study →
+            </span>
+            <div
+              aria-hidden="true"
+              style="
+                position: absolute;
+                right: 30px;
+                top: 70px;
+                width: 200px;
+                padding: 16px;
+                box-sizing: border-box;
+                background: rgba(255, 255, 255, 0.92);
+                border-radius: 18px;
+                transform: rotate(-6deg);
+                box-shadow: 0 20px 40px rgba(40, 70, 160, 0.18);
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+              "
+            >
+              <span style="height: 70px; border-radius: 12px; background: #b9ccff"></span>
+              <span style="display: flex; justify-content: space-between; align-items: center">
+                <span style="font-weight: 800; font-size: 13px">2 Bed · Shortlisted</span>
+                <span
+                  style="
+                    width: 26px;
+                    height: 26px;
+                    border-radius: 50%;
+                    background: #2dbe7a;
+                    color: #fff;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 13px;
+                    font-weight: 800;
+                  "
+                >
+                  ✓
+                </span>
+              </span>
+              <span style="height: 6px; width: 70%; border-radius: 3px; background: #e2e6f2"></span>
+            </div>
+          </a>
+          <!-- DUMMY PROJECTS: placeholder content. Replace with real projects. -->
+          <a
+            href="#"
+            class="card"
+            style="
+              text-decoration: none;
+              position: relative;
+              overflow: hidden;
+              height: 290px;
+              border-radius: 26px;
+              background: #ddf6e8;
+              padding: 26px;
+              box-sizing: border-box;
+            "
+          >
+            <span aria-hidden="true" class="card-dot" style="background: #2dbe7a"></span>
+            <span class="card-meta">Product designer · 2024</span>
+            <h3 class="card-title">Attendance App</h3>
+            <p class="card-desc" style="color: #1f5a3d">One-tap check-ins for field teams</p>
+            <div class="card-tags">
+              <span>iOS &amp; Android</span>
+              <span>Geo check-in</span>
+            </div>
+            <span class="card-cta">View case study →</span>
+            <div aria-hidden="true" class="mock-phone" style="box-shadow: 0 20px 40px rgba(30, 120, 80, 0.22)">
+              <span style="font-size: 10px; color: #6f8a7c">Today · 9:02 AM</span>
+              <span style="font-weight: 800; font-size: 18px">Good morning!</span>
+              <span class="mock-checkin">
+                <svg viewBox="0 0 24 24" width="30" height="30">
+                  <path d="M5 12.5 L10 17 L19 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </span>
+              <span style="font-size: 11px; font-weight: 700; text-align: center">Checked in</span>
+              <span style="height: 6px; border-radius: 3px; background: #e3f7ec"></span>
+              <span style="height: 6px; width: 60%; border-radius: 3px; background: #eef2ef"></span>
+            </div>
+          </a>
+          <a
+            href="#"
+            class="card"
+            style="
+              text-decoration: none;
+              position: relative;
+              overflow: hidden;
+              height: 290px;
+              border-radius: 26px;
+              background: #ffefb5;
+              padding: 26px;
+              box-sizing: border-box;
+            "
+          >
+            <span aria-hidden="true" class="card-dot" style="background: #e09a00"></span>
+            <span class="card-meta">UI/UX designer · 2023</span>
+            <h3 class="card-title">SaaS Analytics</h3>
+            <p class="card-desc" style="color: #5c4500">Turning raw data into clear decisions</p>
+            <div class="card-tags">
+              <span>Dashboard</span>
+              <span>Data viz</span>
+            </div>
+            <span class="card-cta">View case study →</span>
+            <div aria-hidden="true" class="mock-panel" style="box-shadow: 0 20px 40px rgba(160, 120, 0, 0.22)">
+              <span style="display: flex; justify-content: space-between; font-size: 10px; color: #8a7e60">
+                <b style="color: #141414; font-size: 12px">Revenue</b>+18%
+              </span>
+              <span style="font-weight: 800; font-size: 22px">$128k</span>
+              <span class="mock-bars">
+                <i style="height: 38%"></i><i style="height: 55%"></i><i style="height: 46%"></i>
+                <i style="height: 70%"></i><i style="height: 62%"></i><i style="height: 88%; background: #5b3df5"></i>
+              </span>
+            </div>
+          </a>
+          <a
+            href="#"
+            class="card"
+            style="
+              text-decoration: none;
+              position: relative;
+              overflow: hidden;
+              height: 290px;
+              border-radius: 26px;
+              background: #ffe1e3;
+              padding: 26px;
+              box-sizing: border-box;
+            "
+          >
+            <span aria-hidden="true" class="card-dot" style="background: #ff6b7a"></span>
+            <span class="card-meta">Design + build · 2024</span>
+            <h3 class="card-title">Design System</h3>
+            <p class="card-desc" style="color: #6a2a33">One component library for every team</p>
+            <div class="card-tags">
+              <span>Components</span>
+              <span>Tokens</span>
+            </div>
+            <span class="card-cta">View case study →</span>
+            <div aria-hidden="true" class="mock-panel mock-ds" style="box-shadow: 0 20px 40px rgba(200, 60, 80, 0.2)">
+              <span style="display: flex; gap: 6px">
+                <i style="flex: 1; height: 26px; border-radius: 8px; background: #5b3df5"></i>
+                <i style="flex: 1; height: 26px; border-radius: 8px; border: 2px solid #5b3df5"></i>
+              </span>
+              <span style="display: flex; gap: 6px; align-items: center">
+                <i style="width: 38px; height: 22px; border-radius: 11px; background: #2dbe7a"></i>
+                <i style="width: 22px; height: 22px; border-radius: 50%; background: #ffd08a"></i>
+                <i style="width: 22px; height: 22px; border-radius: 6px; background: #ff6b7a"></i>
+              </span>
+              <i style="height: 26px; border-radius: 8px; border: 1.5px solid #e5e2f2"></i>
+              <span style="display: flex; gap: 4px">
+                <i style="flex: 1; height: 12px; border-radius: 3px; background: #5b3df5"></i>
+                <i style="flex: 1; height: 12px; border-radius: 3px; background: #ff9a3c"></i>
+                <i style="flex: 1; height: 12px; border-radius: 3px; background: #2dbe7a"></i>
+                <i style="flex: 1; height: 12px; border-radius: 3px; background: #141414"></i>
+              </span>
+            </div>
+          </a>
         </div>
-    </section>
-    <!-- contact section -->
-    <section class="contact-section m-container scroll-bm fade-bm" id="contact">
-        <div class="footer-contact">
-            <div class="footer-contact__info">
-                <p class="contact-text">Let's Chat</p>
-                <h1 class="contact-title">Tell me about your Project</h1>
-                <p class="contact-subtext">Do you have some creative ideas and need help bringing them to fruition?
-                    Then please reach out, I would love to hear more about your project and how I can help!</p>
-                <ul class="contact-links">
-                    <li class="contact-item ">Feel Free to contact:</li>
-                    <li class="contact-item ">prashamsha84@gmail.com</li>
-                    <li class="contact-item">+977-9861589864</li>
-                </ul>
-                <button><a href="./cv/PRASHAMSHA RAJGHATANI-CV.pdf" target="_blank" class="pdf-link">View CV</a></button>
-            </div>
-            <div class="footer-img">
-                <img src="images/contact.jpg" />
-            </div>
-        </div>
-    </section>
+      </section>
 
-    <!-- footer-section -->
-    <section class="footer-section m-container scroll-bm fade-bm">
-        <div class="footer-info">
-            <div class="footer-item">
-                <h1 class="footer-title"><a href="" class="footer-logo">Prashamsha</a></h1>
-                <a href="www.linkedin.com/in/prashamsha-rajghatani-a09b92213" target="_blank" class="footer-social"><i class="fab fa-linkedin"></i></a>
-                <a href="https://github.com/prashamsha84" target="_blank" class="footer-social"><i class="fab fa-github"></i></a>
-                <a href="https://twitter.com/Prashamsha84" target="_blank" class="footer-social"><i class="fab fa-twitter"></i></a>   
+      <section
+        id="about"
+        style="
+          max-width: 1320px;
+          margin: 0 auto;
+          padding: clamp(80px, 9vw, 120px) clamp(20px, 4vw, 56px) 0;
+          box-sizing: border-box;
+        "
+      >
+        <div class="ab" style="display: flex; gap: 56px; align-items: center">
+          <div style="flex: 0 0 440px; position: relative; height: 340px">
+            <div
+              aria-hidden="true"
+              style="
+                position: absolute;
+                left: 40px;
+                top: 30px;
+                width: 380px;
+                height: 300px;
+                border-radius: 48% 52% 40% 60% / 55% 45% 55% 45%;
+                background: #dad4ff;
+              "
+            ></div>
+            <div
+              class="img-slot"
+              style="
+                position: absolute;
+                left: 90px;
+                top: 0;
+                width: 300px;
+                height: 330px;
+                border-radius: 40% 40% 24px 24px;
+                background: #ece8ff;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #5b5590;
+                font-size: 14px;
+              "
+            >
+              <img src="public/images/portrait.svg" alt="Illustrated portrait of Prashamsha" />
             </div>
-            <div class="footer_item project">
-                <h1>Projects</h1>
-                <ul class="footer-links">
-                    <li class="footer-work"><a href="https://prashamsha84.github.io/portfolio/" target="_blank" class="footer-link">Portfolio</a></li>
-                    <li class="footer-work"><a href="https://prashamsha84.github.io/Photo-Gallery-API/" target="_blank" class="footer-link">Photo Gallery</a></li>
-                    <li class="footer-work"><a href="https://github.com/prashamsha84" target="_blank" class="footer-link">Plant Shop</a></li>
-                </ul>
+            <span
+              aria-hidden="true"
+              style="
+                position: absolute;
+                left: 0;
+                top: 20px;
+                width: 70px;
+                height: 150px;
+                border-radius: 40px;
+                background: radial-gradient(
+                  circle at 30% 25%,
+                  #f4f7a0 0%,
+                  #d9e23a 60%,
+                  #a9b11a 100%
+                );
+                transform: rotate(-24deg);
+              "
+            ></span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 90 30"
+              width="90"
+              height="30"
+              style="position: absolute; left: 20px; bottom: 30px"
+            >
+              <path
+                d="M4 22 Q 14 2 24 22 T 44 22 T 64 22 T 84 22"
+                fill="none"
+                stroke="#FF6A1F"
+                stroke-width="4"
+                stroke-linecap="round"
+              ></path>
+            </svg>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 50 40"
+              width="50"
+              height="40"
+              style="position: absolute; right: 10px; top: 0"
+            >
+              <path
+                d="M6 34 L8 12 L18 24 L25 6 L32 24 L42 12 L44 34 Z"
+                fill="none"
+                stroke="#141414"
+                stroke-width="2.2"
+                stroke-linejoin="round"
+              ></path>
+            </svg>
+          </div>
+          <div style="flex: 1 1 360px">
+            <p class="eyebrow">02 — About</p>
+            <h2
+              style="
+                margin: 0 0 18px;
+                font-weight: 800;
+                font-size: clamp(36px, 3.4vw, 48px);
+                letter-spacing: -0.035em;
+              "
+            >
+              About Me
+            </h2>
+            <p
+              style="margin: 0; max-width: 460px; font-size: 17px; line-height: 1.7; color: #3b3b3b"
+            >
+              I'm a product designer with 2.5+ years of experience, based in Kathmandu, Nepal. I
+              design and develop useful, delightful products, from research and user flows to
+              polished UI and working code. Away from the screen, I paint and sketch.
+            </p>
+            <a
+              href="public/resume.pdf" download
+              style="
+                display: inline-block;
+                margin-top: 22px;
+                font-weight: 700;
+                font-size: 15px;
+                padding-bottom: 4px;
+                border-bottom: 2px solid #141414;
+                text-decoration: none;
+              "
+            >
+              Download résumé →
+            </a>
+            <div class="toolkit" aria-label="Toolkit">
+              <span class="toolkit-label">Toolkit</span>
+              <span class="chip">Figma</span>
+              <span class="chip">FigJam</span>
+              <span class="chip">ProtoPie</span>
+              <span class="chip">Maze</span>
+              <span class="chip">Notion</span>
+              <span class="chip">Illustrator</span>
             </div>
-            <div class="footer-item address">
-                <h1>Address</h1>
-                <ul class="footer-links">
-                    <li class="footer-address">Kathmandu, Nepal</li>
-                    <li class="footer-address">prashamsha84@gmail.com</li>
-                    <li class="footer-address">+977-9861589864</li>
-                </ul>
+          </div>
+          <dl
+            style="
+              flex: 0 1 340px;
+              margin: 0;
+              display: grid;
+              grid-template-columns: repeat(3, minmax(0, 1fr));
+              border-left: 1px solid #e4ded3;
+            "
+          >
+            <div style="padding: 0 18px">
+              <dt style="font-weight: 800; font-size: 40px; letter-spacing: -0.03em">2.5+</dt>
+              <dd style="margin: 6px 0 0; font-size: 13px; line-height: 1.4; color: #5a5a5a">
+                Years of experience
+              </dd>
             </div>
+            <div style="padding: 0 18px; border-left: 1px solid #e4ded3">
+              <dt style="font-weight: 800; font-size: 40px; letter-spacing: -0.03em">20+</dt>
+              <dd style="margin: 6px 0 0; font-size: 13px; line-height: 1.4; color: #5a5a5a">
+                Projects delivered
+              </dd>
+            </div>
+            <div style="padding: 0 18px; border-left: 1px solid #e4ded3">
+              <dt style="font-weight: 800; font-size: 40px; letter-spacing: -0.03em">15k+</dt>
+              <dd style="margin: 6px 0 0; font-size: 13px; line-height: 1.4; color: #5a5a5a">
+                Monthly active users
+              </dd>
+            </div>
+          </dl>
         </div>
-    </section>
-    <!-- js -->
-    <script src="https://cdn.jsdelivr.net/npm/TagCloud@2.2.0/dist/TagCloud.min.js"></script>
-    <script src="index.js"></script>
-</body>
+      </section>
 
+      <section
+        id="process"
+        style="
+          max-width: 1320px;
+          margin: 0 auto;
+          padding: clamp(80px, 9vw, 120px) clamp(20px, 4vw, 56px) 0;
+          box-sizing: border-box;
+        "
+      >
+        <div class="sw" style="display: flex; gap: 40px; align-items: center">
+          <div style="flex: 0 0 260px">
+            <p class="eyebrow">03 — Process</p>
+            <h2
+              style="
+                margin: 0;
+                font-weight: 800;
+                font-size: clamp(34px, 3vw, 44px);
+                line-height: 1.02;
+                letter-spacing: -0.035em;
+              "
+            >
+              My
+              <br />
+              Design
+              <br />
+              Process
+            </h2>
+            <p style="margin: 14px 0 0; font-size: 16px; line-height: 1.5; color: #3b3b3b">
+              From understanding to creating, with purpose.
+            </p>
+            <a
+              href="#work"
+              style="
+                display: inline-block;
+                margin-top: 14px;
+                font-weight: 700;
+                font-size: 14px;
+                text-decoration: none;
+              "
+            >
+              See it in my work →
+            </a>
+          </div>
+          <ol
+            class="proc"
+            style="
+              flex: 1 1 600px;
+              margin: 0;
+              padding: 0;
+              list-style: none;
+              display: flex;
+              justify-content: space-between;
+              align-items: flex-start;
+              gap: 8px;
+            "
+          >
+            <li style="flex: 1; display: flex; flex-direction: column; gap: 8px">
+              <span
+                aria-hidden="true"
+                style="
+                  width: 66px;
+                  height: 66px;
+                  border-radius: 50%;
+                  background: #e2eaff;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                "
+              >
+                <svg viewBox="0 0 24 24" width="28" height="28">
+                  <circle
+                    cx="10"
+                    cy="10"
+                    r="6.5"
+                    fill="none"
+                    stroke="#141414"
+                    stroke-width="2"
+                  ></circle>
+                  <path
+                    d="M15 15 L21 21"
+                    stroke="#141414"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                  ></path>
+                </svg>
+              </span>
+              <strong style="font-size: 16px">1. Research</strong>
+              <span style="font-size: 14px; color: #5a5a5a">Understand deeply</span>
+            </li>
+            <li aria-hidden="true" style="padding-top: 22px; font-size: 20px; color: #8a867e">→</li>
+            <li style="flex: 1; display: flex; flex-direction: column; gap: 8px">
+              <span
+                aria-hidden="true"
+                style="
+                  width: 66px;
+                  height: 66px;
+                  border-radius: 50%;
+                  background: #ece8ff;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                "
+              >
+                <svg viewBox="0 0 24 24" width="28" height="28">
+                  <path
+                    d="M9 18 h6 M10 21 h4 M12 3 a6 6 0 0 1 4 10.5 c-1 1 -1.4 2 -1.4 3 h-5.2 c0 -1 -0.4 -2 -1.4 -3 A6 6 0 0 1 12 3 z"
+                    fill="#FFE98A"
+                    stroke="#141414"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                  ></path>
+                </svg>
+              </span>
+              <strong style="font-size: 16px">2. Ideate</strong>
+              <span style="font-size: 14px; color: #5a5a5a">Explore possibilities</span>
+            </li>
+            <li aria-hidden="true" style="padding-top: 22px; font-size: 20px; color: #8a867e">→</li>
+            <li style="flex: 1; display: flex; flex-direction: column; gap: 8px">
+              <span
+                aria-hidden="true"
+                style="
+                  width: 66px;
+                  height: 66px;
+                  border-radius: 50%;
+                  background: #ddf6e8;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                "
+              >
+                <svg viewBox="0 0 24 24" width="28" height="28">
+                  <path
+                    d="M12 3 C 6 3 3 7 3 11.5 C 3 17 7 21 11 21 c 1.5 0 2 -1 1.5 -2.2 c -0.6 -1.4 0.4 -2.8 2 -2.8 H 17 c 2.4 0 4 -1.8 4 -4.5 C 21 6.6 17 3 12 3 z"
+                    fill="#2DBE7A"
+                    stroke="#141414"
+                    stroke-width="1.6"
+                  ></path>
+                  <circle cx="8" cy="10" r="1.4" fill="#fff"></circle>
+                  <circle cx="12" cy="7" r="1.4" fill="#FFE98A"></circle>
+                  <circle cx="16" cy="10" r="1.4" fill="#FF6A1F"></circle>
+                </svg>
+              </span>
+              <strong style="font-size: 16px">3. Design</strong>
+              <span style="font-size: 14px; color: #5a5a5a">Craft solutions</span>
+            </li>
+            <li aria-hidden="true" style="padding-top: 22px; font-size: 20px; color: #8a867e">→</li>
+            <li style="flex: 1; display: flex; flex-direction: column; gap: 8px">
+              <span
+                aria-hidden="true"
+                style="
+                  width: 66px;
+                  height: 66px;
+                  border-radius: 50%;
+                  background: #ffe8d6;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                "
+              >
+                <svg viewBox="0 0 24 24" width="28" height="28">
+                  <path
+                    d="M5 19 c 0 -3 1 -5 3 -6 l 3 3 c -1 2 -3 3 -6 3 z"
+                    fill="#FF9A3C"
+                    stroke="#141414"
+                    stroke-width="1.6"
+                    stroke-linejoin="round"
+                  ></path>
+                  <path
+                    d="M8 13 L 16 5 c 2 -2 4 -2 4 -2 s 0 2 -2 4 L 11 16 z"
+                    fill="#FFD08A"
+                    stroke="#141414"
+                    stroke-width="1.6"
+                    stroke-linejoin="round"
+                  ></path>
+                </svg>
+              </span>
+              <strong style="font-size: 16px">4. Iterate</strong>
+              <span style="font-size: 14px; color: #5a5a5a">Improve &amp; refine</span>
+            </li>
+            <li aria-hidden="true" style="padding-top: 22px; font-size: 20px; color: #8a867e">→</li>
+            <li style="flex: 1; display: flex; flex-direction: column; gap: 8px">
+              <span
+                aria-hidden="true"
+                style="
+                  width: 66px;
+                  height: 66px;
+                  border-radius: 50%;
+                  background: #ffe1e3;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                "
+              >
+                <svg viewBox="0 0 24 24" width="28" height="28">
+                  <path
+                    d="M12 20 C 5 15 3 11.5 3 8.5 C 3 5.5 5.4 4 7.6 4 C 9.6 4 11 5.2 12 6.8 C 13 5.2 14.4 4 16.4 4 C 18.6 4 21 5.5 21 8.5 C 21 11.5 19 15 12 20 z"
+                    fill="#FF6B7A"
+                    stroke="#141414"
+                    stroke-width="1.6"
+                    stroke-linejoin="round"
+                  ></path>
+                </svg>
+              </span>
+              <strong style="font-size: 16px">5. Deliver</strong>
+              <span style="font-size: 14px; color: #5a5a5a">Create impact</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section
+        id="play"
+        style="
+          max-width: 1320px;
+          margin: 0 auto;
+          padding: clamp(80px, 9vw, 120px) clamp(20px, 4vw, 56px) 0;
+          box-sizing: border-box;
+        "
+      >
+        <div
+          class="pg"
+          style="
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            gap: 32px;
+            align-items: center;
+            border-radius: 32px;
+            background: #ece7ff;
+            padding: 32px 0 32px 40px;
+            min-height: 300px;
+            box-sizing: border-box;
+          "
+        >
+          <div style="flex: 0 0 240px; position: relative; z-index: 1">
+            <p class="eyebrow">04 — Playground</p>
+            <h2
+              style="
+                margin: 0;
+                font-weight: 800;
+                font-size: clamp(30px, 2.6vw, 38px);
+                line-height: 1.05;
+                letter-spacing: -0.03em;
+              "
+            >
+              Creative
+              <br />
+              Playground
+            </h2>
+            <p style="margin: 14px 0 0; font-size: 16px; line-height: 1.5; color: #3b3560">
+              Paintings and sketches I make away from the screen.
+            </p>
+            <a
+              href="#"
+              style="
+                display: inline-block;
+                margin-top: 14px;
+                font-weight: 700;
+                font-size: 14px;
+                text-decoration: none;
+              "
+            >
+              See more art →
+            </a>
+          </div>
+          <div
+            style="
+              flex: 1 1 600px;
+              display: flex;
+              align-items: center;
+              gap: 18px;
+              padding-right: 40px;
+            "
+          >
+            <div
+              class="img-slot"
+              style="
+                flex: 0 0 210px;
+                height: 210px;
+                border-radius: 22px;
+                background: #e6f3a6;
+                transform: rotate(-6deg);
+                box-shadow: 0 16px 30px rgba(40, 30, 90, 0.15);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #45501a;
+                font-size: 13px;
+                font-weight: 600;
+              "
+            >
+              <img src="public/images/painting.svg" alt="Abstract floral painting" />
+            </div>
+            <div
+              class="img-slot"
+              style="
+                flex: 0 0 180px;
+                height: 230px;
+                border-radius: 6px;
+                border: 10px solid #fff;
+                box-sizing: border-box;
+                background: #23264a;
+                transform: rotate(5deg);
+                box-shadow: 0 16px 30px rgba(40, 30, 90, 0.18);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #c9c0ff;
+                font-size: 13px;
+                font-weight: 600;
+              "
+            >
+              <img src="public/images/illustration.svg" alt="Night landscape painting" />
+            </div>
+            <div
+              class="img-slot"
+              style="
+                flex: 0 0 160px;
+                height: 200px;
+                background: #fffdf7;
+                border-radius: 4px;
+                transform: rotate(-4deg);
+                box-shadow: 0 14px 26px rgba(40, 30, 90, 0.14);
+              "
+            >
+              <img src="public/images/sketch-portrait.svg" alt="Pencil sketch of a face" />
+            </div>
+            <div
+              class="img-slot"
+              style="
+                flex: 0 0 200px;
+                height: 210px;
+                border-radius: 22px;
+                background: #ffd6c2;
+                transform: rotate(7deg);
+                box-shadow: 0 16px 30px rgba(40, 30, 90, 0.15);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #6a3a24;
+                font-size: 13px;
+                font-weight: 600;
+              "
+            >
+              <img src="public/images/sketch.svg" alt="Pencil sketch of a potted plant" />
+            </div>
+          </div>
+          <span
+            aria-hidden="true"
+            style="
+              position: absolute;
+              right: -60px;
+              bottom: -60px;
+              width: 180px;
+              height: 180px;
+              border-radius: 50%;
+              border: 44px solid #6a4dff;
+              box-sizing: border-box;
+              opacity: 0.9;
+            "
+          ></span>
+        </div>
+      </section>
+
+      <!-- Testimonials: PLACEHOLDER quotes. Replace with real quotes (with permission) before publishing. -->
+      <section
+        id="kind-words"
+        aria-labelledby="kind-words-title"
+        style="
+          max-width: 1320px;
+          margin: 0 auto;
+          padding: clamp(80px, 9vw, 120px) clamp(20px, 4vw, 56px) 0;
+          box-sizing: border-box;
+        "
+      >
+        <p class="eyebrow">05 — Kind words</p>
+        <h2 id="kind-words-title" class="kw-title">What teammates say</h2>
+        <div class="kw-grid">
+          <figure class="quote">
+            <blockquote>
+              “Prashamsha has a rare knack for turning a messy requirements doc into a flow that
+              just makes sense. Our support tickets dropped noticeably after the leave redesign.”
+            </blockquote>
+            <figcaption>
+              <span class="avatar" style="background: #dad4ff">PM</span>
+              <span><b>Product Manager</b>HRMS team</span>
+            </figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote>
+              “Specs are clear, edge cases are thought through, and the components map neatly to
+              code. Handoff with her is the smoothest I've had.”
+            </blockquote>
+            <figcaption>
+              <span class="avatar" style="background: #ddf6e8">EL</span>
+              <span><b>Engineering Lead</b>Payroll product</span>
+            </figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote>
+              “She listened to our customers before drawing anything. The new shortlisting flow is
+              the feature our users mention most.”
+            </blockquote>
+            <figcaption>
+              <span class="avatar" style="background: #ffe8d6">CF</span>
+              <span><b>Co-founder</b>Real-estate startup</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section
+        id="contact"
+        style="
+          max-width: 1320px;
+          margin: 0 auto;
+          padding: clamp(80px, 9vw, 120px) clamp(20px, 4vw, 56px) 0;
+          box-sizing: border-box;
+        "
+      >
+        <div
+          class="ct"
+          style="
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+            background: #141414;
+            color: #fff;
+            border-radius: 32px;
+            padding: 44px clamp(28px, 4vw, 56px) 44px clamp(96px, 9vw, 140px);
+          "
+        >
+          <span
+            aria-hidden="true"
+            style="
+              position: absolute;
+              left: -70px;
+              top: -40px;
+              width: 170px;
+              height: 220px;
+              border-radius: 50%;
+              border: 44px solid #6a4dff;
+              box-sizing: border-box;
+              transform: rotate(20deg);
+            "
+          ></span>
+          <h2
+            style="
+              margin: 0;
+              position: relative;
+              font-weight: 800;
+              font-size: clamp(32px, 3.2vw, 46px);
+              line-height: 1.05;
+              letter-spacing: -0.035em;
+            "
+          >
+            Have an idea?
+            <br />
+            Let's make it
+            <span
+              style="position: relative; display: inline-block; font-style: italic; color: #a99dfb"
+            >
+              real.
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 100 12"
+                preserveAspectRatio="none"
+                style="position: absolute; left: 0; bottom: -8px; width: 100%; height: 10px"
+              >
+                <path
+                  d="M3 8 Q 50 1 97 6"
+                  fill="none"
+                  stroke="#A99DFB"
+                  stroke-width="3.5"
+                  stroke-linecap="round"
+                ></path>
+              </svg>
+            </span>
+          </h2>
+          <p style="margin: 0; max-width: 220px; font-size: 16px; line-height: 1.5; color: #d6d3e0">
+            Good things happen when creativity meets collaboration.
+            <span class="ct-status"><i aria-hidden="true"></i>Kathmandu · <time data-localtime>local time</time> <span class="ct-reply">Usually replies within 24h</span></span>
+          </p>
+          <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap">
+            <a
+              href="mailto:hello@prashamsha.design"
+              style="
+                text-decoration: none;
+                display: inline-flex;
+                gap: 10px;
+                padding: 16px 26px;
+                border-radius: 999px;
+                background: #fff;
+                color: #141414;
+                font-weight: 700;
+                font-size: 15px;
+              "
+            >
+              Get in touch →
+            </a>
+            <nav aria-label="Social" style="display: flex; gap: 6px">
+              <a
+                href="https://dribbble.com" target="_blank" rel="noopener"
+                aria-label="Dribbble"
+                style="
+                  width: 44px;
+                  height: 44px;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  color: #fff;
+                "
+              >
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="9"
+                    fill="none"
+                    stroke="#fff"
+                    stroke-width="1.8"
+                  ></circle>
+                  <path
+                    d="M4 9 C 10 10 16 8 19 5 M6 18 C 9 13 14 11 21 13 M9 3.6 C 13 8 15 14 15.5 20.6"
+                    fill="none"
+                    stroke="#fff"
+                    stroke-width="1.6"
+                  ></path>
+                </svg>
+              </a>
+              <a
+                href="https://www.linkedin.com" target="_blank" rel="noopener"
+                aria-label="LinkedIn"
+                style="
+                  width: 44px;
+                  height: 44px;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  color: #fff;
+                  font-weight: 800;
+                  font-size: 20px;
+                "
+              >
+                in
+              </a>
+              <a
+                href="https://www.behance.net" target="_blank" rel="noopener"
+                aria-label="Behance"
+                style="
+                  width: 44px;
+                  height: 44px;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  color: #fff;
+                  font-weight: 800;
+                  font-size: 18px;
+                "
+              >
+                Bē
+              </a>
+              <a
+                href="https://www.instagram.com" target="_blank" rel="noopener"
+                aria-label="Instagram"
+                style="
+                  width: 44px;
+                  height: 44px;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                "
+              >
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                  <rect
+                    x="3.5"
+                    y="3.5"
+                    width="17"
+                    height="17"
+                    rx="5"
+                    fill="none"
+                    stroke="#fff"
+                    stroke-width="1.8"
+                  ></rect>
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="4"
+                    fill="none"
+                    stroke="#fff"
+                    stroke-width="1.8"
+                  ></circle>
+                  <circle cx="17" cy="7" r="1.2" fill="#fff"></circle>
+                </svg>
+              </a>
+            </nav>
+          </div>
+        </div>
+      </section>
+
+      <footer
+        style="
+          max-width: 1320px;
+          margin: 0 auto;
+          padding: 36px clamp(20px, 4vw, 56px) 40px;
+          box-sizing: border-box;
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: space-between;
+          align-items: center;
+          gap: 16px;
+        "
+      >
+        <a
+          href="#top"
+          style="
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 19px;
+          "
+        >
+          <svg aria-hidden="true" width="36" height="26" viewBox="0 0 40 28">
+            <path
+              d="M4 24 L12 6 Q14 2 16 6 L22 20 Q24 24 26 20 L34 4"
+              fill="none"
+              stroke="#141414"
+              stroke-width="7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+          Prashamsha
+        </a>
+        <nav
+          aria-label="Footer"
+          class="foot-links"
+          style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; font-weight: 600"
+        >
+          <a href="mailto:hello@prashamsha.design" style="text-decoration: none">hello@prashamsha.design</a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener" style="text-decoration: none">LinkedIn</a>
+          <a href="https://dribbble.com" target="_blank" rel="noopener" style="text-decoration: none">Dribbble</a>
+          <a href="https://www.behance.net" target="_blank" rel="noopener" style="text-decoration: none">Behance</a>
+          <a href="public/resume.pdf" download style="text-decoration: none">Résumé</a>
+        </nav>
+        <span style="display: flex; align-items: center; gap: 20px; font-size: 13px; color: #5a5a5a">
+          <span>
+            © <span data-year>2026</span> Prashamsha Rajghatani · Designed with curiosity
+          </span>
+          <a href="#top" style="text-decoration: none; font-weight: 700; color: #141414">
+            Back to top ↑
+          </a>
+        </span>
+      </footer>
+    </div>
+    <script type="module" src="src/main.js"></script>
+  </body>
 </html>

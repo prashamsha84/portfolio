@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200">
+  <!-- Placeholder artwork. Replace with a photo of one of your sketches. -->
+  <rect width="160" height="200" fill="#fffdf7"/>
+  <g fill="none" stroke="#3a3a3a" stroke-linecap="round" stroke-linejoin="round">
+    <!-- head & hair -->
+    <path d="M58 70 C 56 46 70 32 84 32 C 102 32 114 46 112 70" stroke-width="1.8"/>
+    <path d="M58 70 C 58 98 68 118 85 120 C 102 118 112 98 112 70" stroke-width="1.8"/>
+    <path d="M60 60 C 72 54 84 46 92 38 C 96 48 104 56 112 60" stroke-width="1.4"/>
+    <path d="M58 70 C 50 96 48 126 40 150" stroke-width="1.4"/>
+    <path d="M112 70 C 120 96 122 126 130 150" stroke-width="1.4"/>
+    <!-- features -->
+    <path d="M70 76 Q 75 72 80 76" stroke-width="1.3"/>
+    <path d="M90 76 Q 95 72 100 76" stroke-width="1.3"/>
+    <path d="M85 80 L 82 96 L 88 97" stroke-width="1.2"/>
+    <path d="M77 106 Q 85 111 93 106" stroke-width="1.4"/>
+    <!-- neck & shoulders -->
+    <path d="M76 118 L 74 134 M94 118 L 96 134" stroke-width="1.4"/>
+    <path d="M30 186 C 34 156 54 140 74 134 L 96 134 C 116 140 136 156 140 186" stroke-width="1.6"/>
+    <!-- shading -->
+    <g stroke-width="0.8" opacity="0.5">
+      <path d="M104 84 L 98 100"/><path d="M108 84 L 101 104"/><path d="M110 90 L 104 108"/>
+      <path d="M100 140 L 92 160"/><path d="M106 142 L 98 164"/><path d="M112 146 L 104 168"/>
+    </g>
+  </g>
+  <text x="118" y="194" font-family="Caveat, cursive" font-size="12" fill="#7a766e">P.R.</text>
+</svg>
