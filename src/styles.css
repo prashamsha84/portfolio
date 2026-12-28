@@ -1554,7 +1554,7 @@ nav[aria-label='Main'] a.active {
 
 /* ---------- Phone ---------- */
 /* Header: logo and buttons on one row, menu on the next */
-@media (max-width: 740px) {
+@media (max-width: 767px) {
   section[id],
   section[aria-label] {
     scroll-margin-top: 116px;

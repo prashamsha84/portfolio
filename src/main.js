@@ -193,10 +193,11 @@ if (!reduceMotion && 'IntersectionObserver' in window) {
         const [, num, suffix] = dt.textContent.trim().match(/^(\d+(?:\.\d+)?)(\D*)$/);
         const target = parseFloat(num);
         const decimals = (num.split('.')[1] || '').length;
-        const start = performance.now();
+        let start; // set on the first frame
         const dur = 1400;
         const step = (now) => {
-          const t = Math.max(0, Math.min((now - start) / dur, 1));
+          start ??= now;
+          const t = Math.min((now - start) / dur, 1);
           const eased = 1 - Math.pow(1 - t, 3);
           dt.textContent = (target * eased).toFixed(decimals) + suffix;
           if (t < 1) requestAnimationFrame(step);
