@@ -363,3 +363,40 @@ if (timeEl) {
     if (!saved) apply(e.matches ? 'dark' : 'light', true);
   });
 }
+
+// ---------- Contact form ----------
+// Sends in the background, so visitors stay on the page and see the result there.
+const contactForm = document.querySelector('.ct-form');
+contactForm?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const button = contactForm.querySelector('button');
+  const result = contactForm.querySelector('.ct-result');
+  if (button.disabled) return;
+  const data = new FormData(contactForm);
+  // The visitor's name in the subject keeps each email distinct in the inbox.
+  data.set('subject', `Portfolio message from ${data.get('name').trim()}`);
+  const show = (text, isError) => {
+    result.textContent = text;
+    result.classList.toggle('is-error', isError);
+  };
+  button.disabled = true;
+  button.textContent = 'Sending…';
+  show('', false);
+  try {
+    const res = await fetch(contactForm.action, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: data,
+    });
+    const reply = await res.json();
+    if (!res.ok || !reply.success) throw new Error(reply.message);
+    contactForm.reset();
+    show("Thanks! Your message was sent. I'll get back to you soon.", false);
+  } catch {
+    // The visitor's text stays in the form so they can try again.
+    show("Sorry, that didn't send. Please try again in a moment.", true);
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Send message';
+  }
+});

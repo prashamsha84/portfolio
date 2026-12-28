@@ -2289,6 +2289,31 @@
               </a>
             </nav>
           </div>
+          <!-- Contact form: Web3Forms emails each message to the address behind the access key.
+               Sent in the background by src/main.js; still works as a normal form without JS. -->
+          <form class="ct-form" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="459a2246-ba44-4e54-9ec1-1778ed4fde52" />
+            <input type="hidden" name="subject" value="New message from your portfolio" />
+            <input type="hidden" name="from_name" value="Prashamsha Portfolio" />
+            <!-- Hidden trap: people never see it, bots tick it, and Web3Forms drops the message -->
+            <input type="checkbox" name="botcheck" class="ct-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <label>
+              <span>Name</span>
+              <input type="text" name="name" autocomplete="name" maxlength="100" required />
+            </label>
+            <label>
+              <span>Email</span>
+              <input type="email" name="email" autocomplete="email" maxlength="200" required />
+            </label>
+            <label class="ct-wide">
+              <span>Message</span>
+              <textarea name="message" rows="5" maxlength="5000" required></textarea>
+            </label>
+            <div class="ct-wide ct-actions">
+              <button type="submit">Send message</button>
+              <p class="ct-result" role="status"></p>
+            </div>
+          </form>
         </div>
       </section>
 

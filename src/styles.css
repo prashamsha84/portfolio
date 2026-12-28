@@ -1727,3 +1727,96 @@ nav[aria-label='Main'] a.active {
     font-size: 34px !important;
   }
 }
+
+/* ---------- Contact form (round 9) ---------- */
+.ct-form {
+  flex: 1 1 100%;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+.ct-wide {
+  grid-column: 1 / -1;
+}
+.ct-trap {
+  display: none;
+}
+.ct-form label > span {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #d6d3e0;
+}
+.ct-form label input,
+.ct-form textarea {
+  display: block;
+  width: 100%;
+  padding: 13px 16px;
+  border: 1px solid #77718a;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font: inherit;
+  /* 16px stops iPhones zooming in when a field is tapped */
+  font-size: 16px;
+  line-height: 1.5;
+}
+.ct-form textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+.ct-form label input:focus-visible,
+.ct-form textarea:focus-visible {
+  outline: 2px solid #a99dfb;
+  outline-offset: 2px;
+}
+.ct-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+.ct-form button {
+  min-height: 50px;
+  padding: 14px 28px;
+  border: 0;
+  border-radius: 999px;
+  background: #6a4dff;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+.ct-form button:hover {
+  background: #5b3df5;
+}
+.ct-form button:focus-visible {
+  outline-color: #a99dfb;
+}
+.ct-form button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.ct-result {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #7be0ae;
+}
+.ct-result.is-error {
+  color: #ffb3ba;
+}
+@media (max-width: 600px) {
+  .ct-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ct-form button {
+    width: 100%;
+  }
+}
