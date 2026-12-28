@@ -1717,3 +1717,13 @@ nav[aria-label='Main'] a.active {
 [data-theme='dark'] [style*='rgb(228, 222, 211)'] {
   border-color: var(--line) !important;
 }
+
+/* Stats: a little more room between numbers and dividers on mid-size desktops */
+@media (min-width: 1200px) and (max-width: 1439px) {
+  .ab > dl > div {
+    padding: 0 12px !important;
+  }
+  .ab dt {
+    font-size: 34px !important;
+  }
+}
