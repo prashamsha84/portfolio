@@ -116,7 +116,7 @@ button:focus-visible {
     translate: 0 -24px;
   }
 }
-/* Logo squiggle draws itself. */
+/* Logo "P" draws itself. */
 .js-anim header svg path {
   stroke-dasharray: 80;
   stroke-dashoffset: 80;
@@ -1682,10 +1682,7 @@ nav[aria-label='Main'] a.active {
   }
   header > a {
     font-size: 18px !important;
-    gap: 8px !important;
-  }
-  header > a svg {
-    width: 30px;
+    gap: 6px !important;
   }
   header > div > a span {
     display: none;
@@ -1695,9 +1692,6 @@ nav[aria-label='Main'] a.active {
   header > a {
     font-size: 17px !important;
     gap: 6px !important;
-  }
-  header > a svg {
-    width: 26px;
   }
   header > div > a {
     padding: 8px 13px !important;
@@ -1713,4 +1707,13 @@ nav[aria-label='Main'] a.active {
   header {
     position: relative;
   }
+}
+
+/* Dark mode: when main.js sets a delay on an element, the browser rewrites that
+   element's inline colours from #hex to rgb(), so match those forms as well. */
+[data-theme='dark'] :is([style*='color: rgb(90, 90, 90)'], [style*='color: rgb(59, 59, 59)'], [style*='color: rgb(42, 42, 42)'], [style*='color: rgb(122, 118, 110)'], [style*='color: rgb(138, 134, 126)']):not(.card *):not(.oc *) {
+  color: var(--muted) !important;
+}
+[data-theme='dark'] [style*='rgb(228, 222, 211)'] {
+  border-color: var(--line) !important;
 }
