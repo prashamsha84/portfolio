@@ -53,41 +53,6 @@ button:focus-visible {
   animation: bob 5.5s ease-in-out infinite reverse;
   animation-play-state: var(--anim-state, running);
 }
-@media (max-width: 960px) {
-  .stage {
-    height: auto !important;
-    padding: 40px 0 60px;
-  }
-  .oc {
-    display: none;
-  }
-  .hv {
-    transform: scale(0.58);
-    transform-origin: top left;
-    margin-bottom: -230px;
-  }
-  .sw,
-  .ab,
-  .pg {
-    flex-direction: column !important;
-    align-items: flex-start !important;
-  }
-  .sw > div:first-child,
-  .ab > div:first-child,
-  .pg > div:first-child {
-    flex: 0 0 auto !important;
-  }
-  .g2 {
-    grid-template-columns: 1fr !important;
-  }
-  .proc {
-    flex-wrap: wrap;
-  }
-  .pg > div:nth-child(2) {
-    overflow-x: auto;
-    max-width: 100%;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .f1,
   .f2 {
@@ -151,7 +116,7 @@ button:focus-visible {
     translate: 0 -24px;
   }
 }
-/* Logo squiggle draws itself. */
+/* Logo "P" draws itself. */
 .js-anim header svg path {
   stroke-dasharray: 80;
   stroke-dashoffset: 80;
@@ -1363,4 +1328,495 @@ nav[aria-label='Main'] a.active {
 .mock-ds {
   gap: 12px;
   transform: rotate(6deg);
+}
+
+/* =====================================================================
+   Responsive layout (round 8)
+   Small laptop / landscape tablet: 961-1199px
+   Tablet: 601-960px · Phone: up to 600px
+   Most layout is inline in index.html, hence the !important overrides.
+   ===================================================================== */
+
+/* Keep the rotating word centred in its own box, so it never covers the next word */
+.rotator {
+  grid-template-columns: 100%;
+}
+
+/* ---------- Desktop, narrower than the full design ---------- */
+@media (min-width: 1200px) and (max-width: 1439px) {
+  .card > div[aria-hidden] {
+    scale: 0.84;
+    transform-origin: 100% 100%;
+    margin-right: -26px;
+  }
+}
+@media (min-width: 961px) and (max-width: 1279px) {
+  /* Playground tiles shrink to fit instead of being cut off */
+  .pg > div:nth-child(2) {
+    min-width: 0;
+  }
+  .pg > div:nth-child(2) > .img-slot {
+    flex-shrink: 1 !important;
+    min-width: 0;
+  }
+}
+
+/* ---------- Small laptop / landscape tablet ---------- */
+@media (min-width: 961px) and (max-width: 1199px) {
+  /* Smaller sticky notes, tucked toward the edges */
+  .stage .oc,
+  .js-anim .stage .oc.pop.in {
+    scale: 0.76;
+  }
+  .stage .oc[style*='left:'] {
+    transform-origin: 0 50%;
+  }
+  .stage .oc[style*='right:'] {
+    transform-origin: 100% 50%;
+  }
+  .stage .oc[style*='top: 10px'],
+  .stage .oc[style*='top: 20px'] {
+    transform-origin: 50% 0;
+  }
+  .stage .oc[style*='top: 560px'] {
+    transform-origin: 0 100%;
+  }
+  .stage .oc[style*='top: 590px'] {
+    transform-origin: 100% 100%;
+  }
+  /* About: stats move to their own row */
+  .ab {
+    flex-wrap: wrap;
+  }
+  .ab > dl {
+    flex: 1 1 100% !important;
+  }
+}
+
+/* ---------- Everything below 1200px: work cards go under the heading ---------- */
+@media (max-width: 1199px) {
+  #work {
+    flex-direction: column;
+  }
+  #work > div:first-child {
+    flex: none !important;
+    max-width: 620px;
+  }
+  /* The "start here" arrow points right, where the cards no longer are */
+  #work > div:first-child > div[aria-hidden] {
+    display: none !important;
+  }
+  #work > .g2 {
+    flex: none !important;
+    width: 100%;
+  }
+}
+
+/* ---------- Tablet and phone ---------- */
+@media (max-width: 960px) {
+  section[id],
+  section[aria-label] {
+    scroll-margin-top: 84px;
+  }
+  header nav {
+    gap: 8px 22px !important;
+  }
+
+  /* Hero: text only, on the dotted canvas */
+  .stage {
+    height: auto !important;
+    padding: 56px 0 72px;
+  }
+  .stage .oc {
+    display: none !important;
+  }
+  .stage > div:last-child {
+    max-width: 100% !important;
+  }
+  .stage::after {
+    width: min(640px, 100%);
+  }
+  .name {
+    font-size: clamp(48px, 17vw, 104px) !important;
+  }
+
+  .sw,
+  .ab,
+  .pg {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+  .sw > *,
+  .ab > *,
+  .pg > div {
+    flex: none !important;
+    max-width: 100%;
+  }
+
+  /* Work cards: text on top, mockup peeking in from the bottom */
+  .card {
+    height: 440px !important;
+  }
+  .card p {
+    max-width: none !important;
+  }
+  .card > .card-cta,
+  .card > span[style*='bottom: 24px'] {
+    position: static !important;
+    display: block;
+    margin-top: 16px;
+  }
+  .card > div[aria-hidden] {
+    top: 268px !important;
+    left: 50% !important;
+    right: auto !important;
+    translate: -50% 0;
+  }
+
+  /* About */
+  .ab {
+    gap: 40px !important;
+  }
+  .ab > div:first-child {
+    width: 440px;
+    max-width: none;
+  }
+  .ab > dl {
+    width: 100%;
+    max-width: 560px;
+  }
+
+  /* Process: five even columns, no arrows */
+  .proc {
+    width: 100%;
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px !important;
+  }
+  .proc > li[aria-hidden] {
+    display: none;
+  }
+
+  /* Playground: all four pieces visible */
+  .pg {
+    padding: 40px !important;
+  }
+  .pg > div:nth-child(2) {
+    width: 100%;
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-right: 0 !important;
+  }
+  .pg > div:nth-child(2) > .img-slot {
+    height: 180px !important;
+  }
+}
+
+/* Keep text clear of the quote marks and the contact ring */
+@media (max-width: 960px) {
+  .quote blockquote {
+    padding-right: 54px;
+  }
+}
+@media (min-width: 601px) and (max-width: 1199px) {
+  .ct {
+    padding-left: 128px !important;
+  }
+}
+
+/* Comfortable touch targets */
+@media (max-width: 960px), (pointer: coarse) {
+  header > a,
+  footer a,
+  nav[aria-label='Main'] a {
+    min-height: 44px;
+    display: inline-flex !important;
+    align-items: center;
+  }
+  nav[aria-label='Main'] a,
+  nav[aria-label='Footer'] a {
+    background-position: 0 calc(100% - 8px);
+  }
+  .foot-links {
+    row-gap: 0 !important;
+  }
+  .ab a[download] {
+    padding-top: 12px;
+    padding-bottom: 8px !important;
+    margin-top: 12px !important;
+  }
+  #process .sw a,
+  #play .pg a {
+    padding: 13px 0;
+    margin-top: 4px !important;
+  }
+}
+
+/* ---------- Phone ---------- */
+/* Header: logo and buttons on one row, menu on the next */
+@media (max-width: 767px) {
+  section[id],
+  section[aria-label] {
+    scroll-margin-top: 116px;
+  }
+  header {
+    padding-top: 14px !important;
+    padding-bottom: 6px !important;
+    gap: 4px 8px !important;
+  }
+  header.scrolled {
+    padding-top: 8px !important;
+    padding-bottom: 2px !important;
+  }
+  header nav {
+    order: 3;
+    flex: 1 0 100%;
+    justify-content: space-between;
+    max-width: 420px;
+  }
+  header > div {
+    gap: 8px !important;
+  }
+  header > div > a {
+    min-height: 44px;
+    padding: 8px 18px !important;
+    font-size: 14px !important;
+  }
+  .theme-toggle {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (max-width: 600px) {
+  .stage {
+    padding: 40px 0 56px;
+  }
+  .stage > div:last-child > p:nth-of-type(2) {
+    font-size: 17px !important;
+  }
+  .stage a {
+    width: 100%;
+    max-width: 340px;
+    justify-content: center;
+    padding: 17px 24px !important;
+  }
+  .stage > div:last-child > div {
+    width: 100%;
+    flex-direction: column;
+    gap: 14px !important;
+  }
+
+  .g2 {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  /* About: the 440px-wide portrait artwork scales down as one piece */
+  .ab > div:first-child {
+    transform: scale(0.74);
+    transform-origin: 0 0;
+    margin-bottom: -88px;
+  }
+  .ab > dl > div {
+    padding: 0 10px !important;
+  }
+  .ab dt {
+    font-size: 30px !important;
+  }
+
+  /* Process: a vertical list */
+  .proc {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px !important;
+  }
+  .proc > li:not([aria-hidden]) {
+    display: grid !important;
+    grid-template-columns: 66px minmax(0, 1fr);
+    gap: 2px 18px !important;
+  }
+  .proc > li > span[aria-hidden] {
+    grid-row: 1 / 3;
+  }
+  .proc > li > strong {
+    align-self: end;
+  }
+
+  .pg {
+    padding: 32px 24px !important;
+    border-radius: 26px !important;
+  }
+  .pg > div:nth-child(2) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px !important;
+  }
+
+  .quote {
+    padding: 26px 22px 24px;
+  }
+
+  /* Contact: ring moves above the text instead of taking the left third */
+  .ct {
+    padding: 112px 26px 36px !important;
+    border-radius: 26px !important;
+  }
+  .ct > span[aria-hidden] {
+    top: -130px !important;
+  }
+  #contact .ct > p {
+    max-width: none !important;
+  }
+
+  footer > span {
+    flex-wrap: wrap;
+    gap: 0 20px !important;
+  }
+}
+@media (max-width: 480px) {
+  /* Room for three lines, so the page doesn't jump as the word changes */
+  .stage > div:last-child > p:nth-of-type(2) {
+    min-height: 4.65em;
+  }
+}
+@media (max-width: 400px) {
+  header nav {
+    gap: 8px 12px !important;
+  }
+  header > a {
+    font-size: 18px !important;
+    gap: 6px !important;
+  }
+  header > div > a span {
+    display: none;
+  }
+}
+@media (max-width: 350px) {
+  header > a {
+    font-size: 17px !important;
+    gap: 6px !important;
+  }
+  header > div > a {
+    padding: 8px 13px !important;
+  }
+  .ab > div:first-child {
+    transform: scale(0.64);
+    margin-bottom: -122px;
+  }
+}
+
+/* Phone held sideways: don't let the header use up the short screen */
+@media (max-width: 960px) and (max-height: 500px) {
+  header {
+    position: relative;
+  }
+}
+
+/* Dark mode: when main.js sets a delay on an element, the browser rewrites that
+   element's inline colours from #hex to rgb(), so match those forms as well. */
+[data-theme='dark'] :is([style*='color: rgb(90, 90, 90)'], [style*='color: rgb(59, 59, 59)'], [style*='color: rgb(42, 42, 42)'], [style*='color: rgb(122, 118, 110)'], [style*='color: rgb(138, 134, 126)']):not(.card *):not(.oc *) {
+  color: var(--muted) !important;
+}
+[data-theme='dark'] [style*='rgb(228, 222, 211)'] {
+  border-color: var(--line) !important;
+}
+
+/* Stats: a little more room between numbers and dividers on mid-size desktops */
+@media (min-width: 1200px) and (max-width: 1439px) {
+  .ab > dl > div {
+    padding: 0 12px !important;
+  }
+  .ab dt {
+    font-size: 34px !important;
+  }
+}
+
+/* ---------- Contact form (round 9) ---------- */
+.ct-form {
+  flex: 1 1 100%;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+.ct-wide {
+  grid-column: 1 / -1;
+}
+.ct-trap {
+  display: none;
+}
+.ct-form label > span {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #d6d3e0;
+}
+.ct-form label input,
+.ct-form textarea {
+  display: block;
+  width: 100%;
+  padding: 13px 16px;
+  border: 1px solid #77718a;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font: inherit;
+  /* 16px stops iPhones zooming in when a field is tapped */
+  font-size: 16px;
+  line-height: 1.5;
+}
+.ct-form textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+.ct-form label input:focus-visible,
+.ct-form textarea:focus-visible {
+  outline: 2px solid #a99dfb;
+  outline-offset: 2px;
+}
+.ct-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+.ct-form button {
+  min-height: 50px;
+  padding: 14px 28px;
+  border: 0;
+  border-radius: 999px;
+  background: #6a4dff;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+.ct-form button:hover {
+  background: #5b3df5;
+}
+.ct-form button:focus-visible {
+  outline-color: #a99dfb;
+}
+.ct-form button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.ct-result {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #7be0ae;
+}
+.ct-result.is-error {
+  color: #ffb3ba;
+}
+@media (max-width: 600px) {
+  .ct-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ct-form button {
+    width: 100%;
+  }
 }
