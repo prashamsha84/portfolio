@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220">
+  <!-- Placeholder artwork. Replace with a photo of one of your paintings. -->
+  <defs>
+    <filter id="paint" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="6"/>
+    </filter>
+  </defs>
+  <rect width="220" height="220" fill="#e6f3a6"/>
+  <rect x="18" y="18" width="184" height="184" fill="#fffaf0"/>
+  <g filter="url(#paint)">
+    <rect x="18" y="18" width="184" height="90" fill="#cfe3ff"/>
+    <rect x="18" y="140" width="184" height="62" fill="#b8d98a"/>
+    <path d="M70 150 C 72 120 76 100 80 80" fill="none" stroke="#2f8f5b" stroke-width="5"/>
+    <path d="M140 150 C 138 126 134 112 130 98" fill="none" stroke="#2f8f5b" stroke-width="5"/>
+    <path d="M108 160 C 108 136 110 122 112 110" fill="none" stroke="#2f8f5b" stroke-width="5"/>
+    <circle cx="80" cy="72" r="20" fill="#ff6a1f"/>
+    <circle cx="80" cy="72" r="8" fill="#ffe98a"/>
+    <circle cx="130" cy="90" r="18" fill="#5b3df5"/>
+    <circle cx="130" cy="90" r="7" fill="#ffe98a"/>
+    <circle cx="112" cy="104" r="14" fill="#ff9ab0"/>
+    <circle cx="112" cy="104" r="5" fill="#fff"/>
+    <ellipse cx="92" cy="128" rx="14" ry="6" transform="rotate(-30 92 128)" fill="#2f8f5b"/>
+    <ellipse cx="124" cy="132" rx="14" ry="6" transform="rotate(30 124 132)" fill="#2f8f5b"/>
+  </g>
+  <rect x="18" y="18" width="184" height="184" fill="none" stroke="#c8a96a" stroke-width="2"/>
+</svg>
