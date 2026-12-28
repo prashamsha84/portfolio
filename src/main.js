@@ -196,7 +196,7 @@ if (!reduceMotion && 'IntersectionObserver' in window) {
         const start = performance.now();
         const dur = 1400;
         const step = (now) => {
-          const t = Math.min((now - start) / dur, 1);
+          const t = Math.max(0, Math.min((now - start) / dur, 1));
           const eased = 1 - Math.pow(1 - t, 3);
           dt.textContent = (target * eased).toFixed(decimals) + suffix;
           if (t < 1) requestAnimationFrame(step);
